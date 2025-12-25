@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guess the Word/خمن الكلمة</title>
+  <meta name="description" content="Word Guessing Game" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="icon.png" />
+</head>
+
+<body>
+<button class="lang-toggle">English / العربية</button>
+
+  <h1 data-lang-key="gameTitle">Guess the Word</h1>
+  
+  <div class="category-container">
+      <span class="category-label" data-lang-key="categoryLabel">Category:</span>
+      <span class="category-text"></span>
+  </div>
+  <div class="guess-game">
+    <div class="game-area">
+      <div class="inputs"></div>
+      
+      <div class="control">
+        <button class="check" data-lang-key="check">Check Word</button>
+        <button class="hint"><span></span> <span data-lang-key="hint">Hints</span></button>
+        <button class="restart" data-lang-key="restart">Start Over</button>
+      </div>
+      
+      <div class="message"></div>
+    </div>
+
+    <div class="key-colors">
+      <h2 data-lang-key="keyColorsTitle">Key Colors</h2>
+      <div class="key-color">
+        <div class="key in-place"></div>
+        <div class="key-text" data-lang-key="correctSpot">Letter Is Correct and In Place</div>
+      </div>
+      <div class="key-color">
+        <div class="key not-in-place"></div>
+        <div class="key-text" data-lang-key="wrongSpot">Letter Is Correct But Not In Place</div>
+      </div>
+      <div class="key-color">
+        <div class="key no"></div>
+        <div class="key-text" data-lang-key="wrongLetter">Letter Is Wrong</div>
+      </div>
+    </div>
+  </div>
+
+  <footer data-lang-key="footer">Guess the Word - game created by Mohameed CS</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

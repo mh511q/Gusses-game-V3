@@ -1,0 +1,319 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #f44336;
+    --secondary-color: #333;
+}
+
+body {
+    margin: 0;
+    background-color: #eee;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: direction 0.3s;
+}
+
+/* زر تبديل اللغة */
+.lang-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 100;
+    transition: 0.3s;
+}
+
+.lang-toggle:hover {
+    background-color: var(--primary-color);
+}
+
+body.rtl .lang-toggle {
+    right: auto;
+    left: 20px;
+}
+
+h1 {
+    text-align: center;
+    padding: 20px;
+    margin: 0 0 20px; /* قللت المسافة السفلية */
+    background-color: white;
+    font-size: 2.5rem;
+}
+
+/* تنسيق مربع التصنيف الجديد */
+.category-container {
+    text-align: center;
+    background-color: white;
+    width: fit-content;
+    margin: 0 auto 30px auto;
+    padding: 10px 25px;
+    border-radius: 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    font-size: 1.2rem;
+}
+
+.category-label {
+    font-weight: bold;
+    color: #555;
+}
+
+.category-text {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 0 5px;
+}
+/* نهاية تنسيق مربع التصنيف */
+
+.guess-game {
+    text-align: center;
+    width: 90%;
+    max-width: 1000px;
+    margin: 20px auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Game Area */
+.guess-game .game-area {
+    flex: 1;
+}
+
+.guess-game .game-area .inputs > div {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.guess-game .game-area .inputs > div span {
+    font-size: 30px;
+    margin-right: 15px;
+    font-weight: bold;
+    min-width: 80px;
+}
+
+body.rtl .guess-game .game-area .inputs > div span {
+    margin-right: 0;
+    margin-left: 15px;
+}
+
+.guess-game .game-area .inputs .disabled-inputs {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.guess-game .game-area .inputs input {
+    margin: 0 5px;
+    width: 60px;
+    height: 60px;
+    text-align: center;
+    font-size: 40px;
+    caret-color: var(--primary-color);
+    background-color: white;
+    border: none;
+    border-bottom: 3px solid var(--secondary-color);
+    transition: all 0.3s;
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+.guess-game .game-area .inputs input:focus {
+    outline-color: #ccc;
+}
+
+.guess-game .game-area .inputs input.yes-in-place {
+    background-color: #18ba89;
+    border-color: #18ba89;
+    color: white;
+}
+
+.guess-game .game-area .inputs input.not-in-place {
+    background-color: #f89e13;
+    border-color: #f89e13;
+    color: white;
+}
+
+.guess-game .game-area .inputs input.no {
+    background-color: #27303f;
+    border-color: #27303f;
+    color: white;
+}
+
+/* Controls */
+.guess-game .game-area .control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 30px auto;
+    gap: 10px;
+}
+
+.guess-game .game-area .control button {
+    border: none;
+    font-size: 18px;
+    padding: 15px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    transition: 0.3s;
+}
+
+.guess-game .game-area .control .check {
+    background-color: var(--primary-color);
+    flex: 2;
+}
+
+.guess-game .game-area .control .hint {
+    background-color: #009688;
+    flex: 1;
+}
+
+.guess-game .game-area .control .restart {
+    background-color: #555;
+    flex: 1;
+}
+
+.guess-game .game-area .control button:disabled {
+    background-color: black;
+    opacity: 0.4;
+    cursor: no-drop;
+}
+
+.guess-game .game-area .control button:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+
+/* Key Colors Legend */
+.guess-game .key-colors {
+    min-width: 250px;
+    text-align: left;
+}
+
+body.rtl .guess-game .key-colors {
+    text-align: right;
+}
+
+.guess-game .key-colors .key-color {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: white;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.guess-game .key-colors .key-color .key {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+body.rtl .guess-game .key-colors .key-color .key {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+.guess-game .key-colors .key-color .key.in-place { background-color: #18ba89; }
+.guess-game .key-colors .key-color .key.not-in-place { background-color: #f89e13; }
+.guess-game .key-colors .key-color .key.no { background-color: #27303f; }
+
+.guess-game .key-colors .key-color .key-text {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.message {
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 80px;
+}
+
+.message span {
+    font-weight: bold;
+    display: block;
+    font-size: 40px;
+    color: var(--primary-color);
+    text-transform: capitalize;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #333;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Media Queries */
+@media (max-width: 900px) {
+    .guess-game {
+        flex-direction: column;
+        align-items: center;
+    }
+    .guess-game .key-colors {
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .guess-game .key-colors h2 {
+        width: 100%;
+        text-align: center;
+        margin-top: 0;
+    }
+    .guess-game .key-colors .key-color {
+        flex: 1;
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 1.8rem; margin-top: 50px; }
+    
+    .category-container {
+        font-size: 1rem;
+        width: 90%;
+    }
+
+    .guess-game .game-area .inputs > div span {
+        font-size: 16px;
+        min-width: 60px;
+        margin-right: 5px;
+    }
+    body.rtl .guess-game .game-area .inputs > div span {
+        margin-right: 0; margin-left: 5px;
+    }
+
+    .guess-game .game-area .inputs input {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        margin: 0 2px;
+    }
+
+    .guess-game .game-area .control { flex-direction: column; }
+    .guess-game .game-area .control button { width: 100%; padding: 12px; }
+}
